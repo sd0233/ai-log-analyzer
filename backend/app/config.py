@@ -13,7 +13,19 @@ load_dotenv(BACKEND_ROOT / ".env")
 class Settings:
     # Database
     database_path: str = os.getenv("DATABASE_PATH", "./data/logs.db")
+     
+    # OpenAI
+    openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
+    openai_model: str = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
+    # ServiceNow
+    servicenow_mode: str = os.getenv("SERVICENOW_MODE", "mock")  # "mock" | "live"
+    servicenow_instance_url: str = os.getenv("SERVICENOW_INSTANCE_URL", "")
+    servicenow_username: str = os.getenv("SERVICENOW_USERNAME", "")
+    servicenow_password: str = os.getenv("SERVICENOW_PASSWORD", "")
+    servicenow_table: str = os.getenv("SERVICENOW_TABLE", "incident")
+    
+    
     # App
     app_env: str = os.getenv("APP_ENV", "development")
     cors_origins: list[str] = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
