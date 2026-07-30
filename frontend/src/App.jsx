@@ -1,3 +1,4 @@
+import QueryPanel from './components/QueryPanel.jsx'
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import TopNav from './components/TopNav.jsx'
@@ -35,7 +36,7 @@ export default function App() {
         {tab === 'events' && <EventsDashboard showToast={showToast} />}
         {tab === 'query' && (
           <div className="py-12 text-center text-sm text-slate-500">
-            Query panel — coming in the next phase.
+          {tab === 'query' && <QueryPanel />}
           </div>
         )}
       </main>
