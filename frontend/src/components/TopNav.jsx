@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
 import { Activity, Search } from 'lucide-react'
-
+import { Activity, Search, UploadCloud } from 'lucide-react'
 const TABS = [
   { id: 'events', label: 'Events', icon: Activity },
   { id: 'query', label: 'Ask', icon: Search },
+  { id: 'upload', label: 'Upload', icon: UploadCloud },
 ]
 
 export default function TopNav({ tab, setTab, backendOnline }) {

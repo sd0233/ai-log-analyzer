@@ -74,3 +74,10 @@ class IgnoreIssueRequest(BaseModel):
     issue_type: str
     host: str
     reason: Optional[str] = None
+
+class IngestUploadResponse(BaseModel):
+    format_detected: str
+    total_lines: int
+    parsed_count: int
+    issue_count: int
+    groups: List[IssueGroupOut]

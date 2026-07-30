@@ -115,3 +115,43 @@ def normalize_file(path: str, source: str) -> list[dict]:
                 # Skip malformed lines rather than aborting the whole ingest run
                 continue
     return events
+def parse_generic_line(line: str, host: str) -> dict | None:
+    """
+    Fallback for log lines that don't match any known structured format.
+    Treats the whole line as the message; still runs it through the issue
+    classifier, since that only needs message text, not a particular shape.
+    """
+    line = line.strip()
+    if not line:
+        return None
+    return _finalize(
+        source="uploaded", host=host, environment=None,
+        native_level="INFO", message=line, raw_log=line,
+        event_timestamp=datetime.utcnow(),
+    )
+
+
+def normalize_lines(lines: list[str], source: str | None, host: str) -> list[dict]:
+    """
+    Normalizes an arbitrary list of raw lines (e.g. from an ad-hoc upload).
+    If `source` is a known format, uses its dedicated parser. Otherwise
+    falls back to the generic line-by-line parser.
+    """
+    events = []
+    if source and source in PARSERS:
+        parser = PARSERS[source]
+        for line in lines:
+            if not line.strip():
+                continue
+            try:
+                parsed = parser(line)
+                if parsed:
+                    events.append(parsed)
+            except Exception:
+                continue
+    else:
+        for line in lines:
+            parsed = parse_generic_line(line, host)
+            if parsed:
+                events.append(parsed)
+    return events

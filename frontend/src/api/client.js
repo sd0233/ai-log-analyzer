@@ -26,3 +26,12 @@ export const api = {
   unignoreIssue: (payload) =>
     request('/api/incidents/unignore', { method: 'POST', body: JSON.stringify(payload) }),
 };
+
+uploadLogs: async (formData) => {
+    const res = await fetch(`${BASE_URL}/api/ingest/upload`, { method: 'POST', body: formData });
+    if (!res.ok) {
+      const text = await res.text().catch(() => '');
+      throw new Error(`${res.status} ${res.statusText}: ${text}`);
+    }
+    return res.json();
+  },

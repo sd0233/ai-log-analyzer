@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import TopNav from './components/TopNav.jsx'
 import EventsDashboard from './components/EventsDashboard.jsx'
 import { api } from './api/client.js'
+import UploadPanel from './components/UploadPanel.jsx'
 
 export default function App() {
   const [tab, setTab] = useState('events')
@@ -38,6 +39,7 @@ export default function App() {
           <div className="py-12 text-center text-sm text-slate-500">
           {tab === 'query' && <QueryPanel />}
           </div>
+        {tab === 'upload' && <UploadPanel showToast={showToast} />}
         )}
       </main>
 

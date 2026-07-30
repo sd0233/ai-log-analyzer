@@ -5,7 +5,7 @@ from app.config import settings
 from app.database import Base, engine
 from app.routers import events, query, incidents
 from app.issue_rules import ISSUE_TYPE_LABELS
-
+from app.routers import events, query, incidents, ingest
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -27,7 +27,7 @@ app.add_middleware(
 app.include_router(events.router)
 app.include_router(query.router)
 app.include_router(incidents.router)
-
+app.include_router(ingest.router)
 
 @app.get("/api/health")
 def health():
