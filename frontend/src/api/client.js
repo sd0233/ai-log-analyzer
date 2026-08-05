@@ -35,3 +35,9 @@ uploadLogs: async (formData) => {
     }
     return res.json();
   },
+
+
+  listIncidents: () => request('/api/incidents'),
+  getSuggestions: (id) => request(`/api/incidents/${id}/suggestions`),
+  resolveIncident: (id, resolution_text) =>
+    request(`/api/incidents/${id}/resolve`, { method: 'POST', body: JSON.stringify({ resolution_text }) }),

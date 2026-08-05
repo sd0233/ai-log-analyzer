@@ -53,3 +53,18 @@ def classify_message(message: str):
             if kw in lowered:
                 return rule["issue_type"], rule["severity"]
     return None, None
+
+
+
+GENERAL_GUIDANCE = {
+    "database_connection": "Check the DB host is reachable (network/security group), confirm the connection pool isn't exhausted, and verify credentials haven't rotated/expired.",
+    "ssl_error": "Check certificate expiry and chain validity on the affected host; confirm the client and server support a common TLS version/cipher.",
+    "port_443": "Confirm the load balancer / firewall allows traffic on 443 to this host, and that the service is actually listening on that port.",
+    "connection_failed": "Check the downstream service is up and its security group/firewall allows traffic from this host.",
+    "out_of_memory_error": "Check for a memory leak or an undersized container/JVM heap limit; review recent deploys for a regression.",
+    "http_500": "Check application logs around the timestamp for the actual unhandled exception - this is a symptom, not a root cause on its own.",
+    "http_503": "Check if the service is overloaded, mid-deploy, or has failed health checks; check autoscaling limits.",
+    "http_504": "Check for a slow downstream dependency; review timeout settings on the gateway/proxy.",
+    "authentication_failed": "Check for expired credentials/tokens, clock skew between services, or an account lockout policy being triggered.",
+    "disk_space_low": "Identify what's consuming space (old logs, temp files, core dumps) and clear or rotate it; check if log rotation is actually configured.",
+}

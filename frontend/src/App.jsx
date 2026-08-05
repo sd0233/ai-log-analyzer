@@ -5,6 +5,8 @@ import TopNav from './components/TopNav.jsx'
 import EventsDashboard from './components/EventsDashboard.jsx'
 import { api } from './api/client.js'
 import UploadPanel from './components/UploadPanel.jsx'
+import IncidentsPanel from './components/IncidentsPanel.jsx'
+
 
 export default function App() {
   const [tab, setTab] = useState('events')
@@ -40,6 +42,7 @@ export default function App() {
           {tab === 'query' && <QueryPanel />}
           </div>
         {tab === 'upload' && <UploadPanel showToast={showToast} />}
+        {tab === 'incidents' && <IncidentsPanel showToast={showToast} />}
         )}
       </main>
 

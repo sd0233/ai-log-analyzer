@@ -65,3 +65,35 @@ class IgnoredIssue(Base):
     host = Column(String(128), nullable=False, index=True)
     reason = Column(Text, nullable=True)
     created_at = Column(DateTime, default=utcnow, nullable=False)
+
+
+class KBArticle(Base):
+    """
+    A knowledge-base entry for a given issue_type - built up automatically
+    the first time an incident of that type is resolved, and reusable for
+    every future occurrence of the same issue_type, on any host.
+    """
+    __tablename__ = "kb_articles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    issue_type = Column(String(64), nullable=False, unique=True, index=True)
+    title = Column(String(200), nullable=False)
+    content = Column(Text, nullable=False)
+    source_incident_id = Column(Integer, ForeignKey("incidents.id"), nullable=True)
+    times_reused = Column(Integer, default=0, nullable=False)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
+
+
+class Resolution(Base):
+    """
+    One resolution record per closed incident - what actually fixed it.
+    This is the raw history KBArticle entries get built/updated from.
+    """
+    __tablename__ = "resolutions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    incident_id = Column(Integer, ForeignKey("incidents.id"), nullable=False)
+    issue_type = Column(String(64), nullable=False, index=True)
+    host = Column(String(128), nullable=False)
+    resolution_text = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=utcnow, nullable=False)
