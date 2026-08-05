@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.routers import events, query, incidents, ingest, resolution, auth
 from app.config import settings
 from app.database import Base, engine
 from app.routers import events, query, incidents
@@ -32,6 +32,7 @@ app.include_router(incidents.router)
 app.include_router(ingest.router)
 app.include_router(resolution.router)
 app.include_router(resolution.kb_router)
+app.include_router(auth.router)
 
 @app.get("/api/health")
 def health():

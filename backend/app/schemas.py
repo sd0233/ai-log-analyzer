@@ -186,3 +186,10 @@ class KBArticleOut(BaseModel):
 
     class Config:
         from_attributes = True 
+
+class LoginRequest(BaseModel):
+    password: str
+
+
+class LoginResponse(BaseModel):
+    token: str

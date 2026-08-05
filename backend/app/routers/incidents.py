@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-
+from app.auth import require_auth
 from app.database import get_db
 from app.models import Incident, IgnoredIssue, LogEvent
 from app.schemas import (
@@ -11,7 +11,7 @@ from app.issue_rules import ISSUE_TYPE_LABELS
 from app.services import servicenow_service
 from app.services.servicenow_service import ServiceNowError
 
-router = APIRouter(prefix="/api/incidents", tags=["incidents"])
+router = APIRouter(prefix="/api/incidents", tags=["incidents"], dependencies=[Depends(require_auth)])
 
 
 @router.get("", response_model=list[IncidentOut])

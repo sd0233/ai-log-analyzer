@@ -1,12 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-
+from app.auth import require_auth
 from app.database import get_db
 from app.models import Incident, KBArticle
 from app.schemas import ResolutionSuggestion, ResolveIncidentRequest, ResolutionOut, KBArticleOut
 from app.services import rca_service
 
-router = APIRouter(prefix="/api/incidents", tags=["resolution"])
+router = APIRouter(prefix="/api/incidents", tags=["resolution"], dependencies=[Depends(require_auth)])
 
 
 @router.get("/{incident_id}/suggestions", response_model=list[ResolutionSuggestion])

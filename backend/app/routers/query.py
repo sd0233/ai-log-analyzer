@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
-
+from app.auth import require_auth
 from app.database import get_db
 from app.schemas import NLQueryRequest, NLQueryResponse
 from app.services import nl_query_service
 
-router = APIRouter(prefix="/api/query", tags=["query"])
+router = APIRouter(prefix="/api/query", tags=["query"], dependencies=[Depends(require_auth)])
 
 
 @router.post("", response_model=NLQueryResponse)

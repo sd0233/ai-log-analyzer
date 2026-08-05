@@ -25,7 +25,9 @@ class Settings:
     servicenow_password: str = os.getenv("SERVICENOW_PASSWORD", "")
     servicenow_table: str = os.getenv("SERVICENOW_TABLE", "incident")
     
-    
+    # Access
+    app_password: str = os.getenv("APP_PASSWORD", "changeme")
+   
     # App
     app_env: str = os.getenv("APP_ENV", "development")
     cors_origins: list[str] = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")

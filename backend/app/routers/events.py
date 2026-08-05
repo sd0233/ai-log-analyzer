@@ -1,3 +1,5 @@
+
+from app.auth import require_auth
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from typing import Optional
@@ -6,7 +8,7 @@ from app.database import get_db
 from app.models import LogEvent, Incident, IgnoredIssue
 from app.schemas import LogEventOut, IssueGroupOut
 
-router = APIRouter(prefix="/api/events", tags=["events"])
+router = APIRouter(prefix="/api/events", tags=["events"], dependencies=[Depends(require_auth)])
 
 
 @router.get("/raw", response_model=list[LogEventOut])

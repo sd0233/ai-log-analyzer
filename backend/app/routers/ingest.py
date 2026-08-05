@@ -1,5 +1,5 @@
 from typing import Optional
-
+from app.auth import require_auth
 from fastapi import APIRouter, Depends, Form, File, UploadFile, HTTPException
 from sqlalchemy.orm import Session
 
@@ -9,7 +9,7 @@ from app.schemas import IngestUploadResponse
 from app.services.log_parser import normalize_lines, PARSERS
 from app.services.format_detector import detect_format
 
-router = APIRouter(prefix="/api/ingest", tags=["ingest"])
+router = APIRouter(prefix="/api/ingest", tags=["ingest"], dependencies=[Depends(require_auth)])
 
 
 @router.post("/upload", response_model=IngestUploadResponse)

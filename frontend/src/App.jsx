@@ -6,23 +6,27 @@ import EventsDashboard from './components/EventsDashboard.jsx'
 import { api } from './api/client.js'
 import UploadPanel from './components/UploadPanel.jsx'
 import IncidentsPanel from './components/IncidentsPanel.jsx'
-
+import LoginScreen from './components/LoginScreen.jsx'
 
 export default function App() {
   const [tab, setTab] = useState('events')
   const [backendOnline, setBackendOnline] = useState(true)
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
-
+  const [token, setToken] = useState(sessionStorage.getItem('signal_token'))
   const showToast = useCallback((message, kind = 'ok') => {
     setToast({ message, kind, id: Date.now() })
     clearTimeout(toastTimer.current)
     toastTimer.current = setTimeout(() => setToast(null), 4000)
   }, [])
 
-  useEffect(() => {
-    api.health().then(() => setBackendOnline(true)).catch(() => setBackendOnline(false))
-  }, [])
+useEffect(() => {
+  if (token) api.health().then(() => setBackendOnline(true)).catch(() => setBackendOnline(false))
+}, [token])
+
+if (!token) {
+  return <LoginScreen onLoggedIn={setToken} />
+}
 
   return (
     <div className="min-h-screen bg-[#0b0c11]">
