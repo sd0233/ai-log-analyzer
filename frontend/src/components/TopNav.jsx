@@ -1,6 +1,4 @@
 import { motion } from 'framer-motion'
-import { Activity, Search } from 'lucide-react'
-import { Activity, Search, UploadCloud } from 'lucide-react'
 import { Activity, Search, UploadCloud, Ticket } from 'lucide-react'
 
 const TABS = [

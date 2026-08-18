@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { RefreshCw } from 'lucide-react'
 import { api } from '../api/client.js'
 import IssueCard from './IssueCard.jsx'
+import IssueTrendChart from './IssueTrendChart.jsx'
 
 const POLL_INTERVAL_MS = 8000
 
@@ -70,8 +71,21 @@ export default function EventsDashboard({ showToast }) {
           auto-refreshing every {POLL_INTERVAL_MS / 1000}s
         </span>
       </div>
+      
+      <IssueTrendChart groups={groups} />
 
       <div className="space-y-3">
+         {loading && groups.length === 0 && (
+          <>
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="h-[72px] animate-pulse rounded-xl border border-border bg-surface"
+                style={{ animationDelay: `${i * 100}ms` }}
+              />
+            ))}
+          </>
+        )}
         <AnimatePresence initial={false}>
           {groups.map((g) => (
             <IssueCard

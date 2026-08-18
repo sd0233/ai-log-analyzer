@@ -19,7 +19,10 @@ async function request(path, options = {}) {
   }
   return res.json();
 }
+
 export const api = {
+  login: (password) =>
+    request('/api/auth/login', { method: 'POST', body: JSON.stringify({ password }) }),
   health: () => request('/api/health'),
   issueTypes: () => request('/api/issue-types'),
   issueGroups: (includeIgnored = false) =>
@@ -32,9 +35,11 @@ export const api = {
     request('/api/incidents/ignore', { method: 'POST', body: JSON.stringify(payload) }),
   unignoreIssue: (payload) =>
     request('/api/incidents/unignore', { method: 'POST', body: JSON.stringify(payload) }),
-};
-
-uploadLogs: async (formData) => {
+  listIncidents: () => request('/api/incidents'),
+  getSuggestions: (id) => request(`/api/incidents/${id}/suggestions`),
+  resolveIncident: (id, resolution_text) =>
+    request(`/api/incidents/${id}/resolve`, { method: 'POST', body: JSON.stringify({ resolution_text }) }),
+  uploadLogs: async (formData) => {
     const token = sessionStorage.getItem('signal_token');
     const res = await fetch(`${BASE_URL}/api/ingest/upload`, {
       method: 'POST',
@@ -47,11 +52,4 @@ uploadLogs: async (formData) => {
     }
     return res.json();
   },
-
-login: (password) =>
-    request('/api/auth/login', { method: 'POST', body: JSON.stringify({ password }) }),
-
-  listIncidents: () => request('/api/incidents'),
-  getSuggestions: (id) => request(`/api/incidents/${id}/suggestions`),
-  resolveIncident: (id, resolution_text) =>
-  request(`/api/incidents/${id}/resolve`, { method: 'POST', body: JSON.stringify({ resolution_text }) }),
+};

@@ -1,32 +1,33 @@
-import QueryPanel from './components/QueryPanel.jsx'
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import TopNav from './components/TopNav.jsx'
 import EventsDashboard from './components/EventsDashboard.jsx'
-import { api } from './api/client.js'
+import QueryPanel from './components/QueryPanel.jsx'
 import UploadPanel from './components/UploadPanel.jsx'
 import IncidentsPanel from './components/IncidentsPanel.jsx'
 import LoginScreen from './components/LoginScreen.jsx'
+import { api } from './api/client.js'
 
 export default function App() {
+  const [token, setToken] = useState(sessionStorage.getItem('signal_token'))
   const [tab, setTab] = useState('events')
   const [backendOnline, setBackendOnline] = useState(true)
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
-  const [token, setToken] = useState(sessionStorage.getItem('signal_token'))
+
   const showToast = useCallback((message, kind = 'ok') => {
     setToast({ message, kind, id: Date.now() })
     clearTimeout(toastTimer.current)
     toastTimer.current = setTimeout(() => setToast(null), 4000)
   }, [])
 
-useEffect(() => {
-  if (token) api.health().then(() => setBackendOnline(true)).catch(() => setBackendOnline(false))
-}, [token])
+  useEffect(() => {
+    if (token) api.health().then(() => setBackendOnline(true)).catch(() => setBackendOnline(false))
+  }, [token])
 
-if (!token) {
-  return <LoginScreen onLoggedIn={setToken} />
-}
+  if (!token) {
+    return <LoginScreen onLoggedIn={setToken} />
+  }
 
   return (
     <div className="min-h-screen bg-[#0b0c11]">
@@ -40,14 +41,21 @@ if (!token) {
             <code className="font-mono">backend/</code> folder, then refresh.
           </div>
         )}
-        {tab === 'events' && <EventsDashboard showToast={showToast} />}
-        {tab === 'query' && (
-          <div className="py-12 text-center text-sm text-slate-500">
-          {tab === 'query' && <QueryPanel />}
-          </div>
-        {tab === 'upload' && <UploadPanel showToast={showToast} />}
-        {tab === 'incidents' && <IncidentsPanel showToast={showToast} />}
-        )}
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.15 }}
+          >
+            {tab === 'events' && <EventsDashboard showToast={showToast} />}
+            {tab === 'query' && <QueryPanel />}
+            {tab === 'upload' && <UploadPanel showToast={showToast} />}
+            {tab === 'incidents' && <IncidentsPanel showToast={showToast} />}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <AnimatePresence>
